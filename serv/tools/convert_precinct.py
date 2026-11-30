@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Strict PW precinct v7 client text -> server binary, per CELPrecinct::Load.
 
-Only version 7 is accepted. Server serialization excludes client-only labels,
+Client version 7 and original server versions 6/7 are accepted. Server serialization excludes client-only labels,
 IDs, marks, music and sound exactly as the native reader does. Record order,
 all shared fields and float32 coordinate values are preserved.
 """
@@ -87,6 +87,11 @@ def parse_client(path: Path):
     if version != 7:
         raise ValueError(f"Unsupported client version {version}, expected 7")
     timestamp = tokens.integer()
+    # The native text reader casts a signed int to unsigned int. Some client
+    # exports therefore spell a valid uint32 timestamp as a negative number.
+    if not -(2**31) <= timestamp <= 2**32 - 1:
+        raise ValueError("Client timestamp is outside the 32-bit representation")
+    timestamp &= 0xffffffff
     records = []
     while not tokens.done():
         name = tokens.string()
@@ -117,15 +122,20 @@ def parse_server(data: bytes):
     if len(data) < 12:
         raise ValueError("Truncated server header")
     version, count, timestamp = struct.unpack_from('<IiI', data)
-    if version != 7 or not 0 <= count <= 1000000:
+    if version not in (6, 7) or not 0 <= count <= 1000000:
         raise ValueError("Unsupported server header")
     offset = 12
     records = []
+    prefix = '<5iB3f' if version == 7 else '<5i3f'
+    prefix_size = struct.calcsize(prefix)
     for index in range(count):
-        if offset + 33 > len(data):
+        if offset + prefix_size > len(data):
             raise ValueError(f"Truncated record {index}")
-        point_count, priority, destination, source, domain, protect, *city = struct.unpack_from('<5iB3f', data, offset)
-        offset += 33
+        values = struct.unpack_from(prefix, data, offset)
+        point_count, priority, destination, source, domain = values[:5]
+        protect = values[5] if version == 7 else 0
+        city = list(values[6:] if version == 7 else values[5:])
+        offset += prefix_size
         if not 0 <= point_count <= 1000000 or protect not in (0, 1):
             raise ValueError(f"Invalid record {index}")
         end = offset + point_count * 12
@@ -143,11 +153,20 @@ def parse_server(data: bytes):
 
 
 def encode_server(document):
+    version = document['version']
+    if version not in (6, 7):
+        raise ValueError(f"Unsupported server version {version}")
     records = document['records']
-    output = bytearray(struct.pack('<IiI', document['version'], len(records), document['timestamp']))
+    output = bytearray(struct.pack('<IiI', version, len(records), document['timestamp']))
     for record in records:
-        output.extend(struct.pack('<5iB3f', len(record['points']), record['priority'], record['destination'],
-                                  record['source'], record['domain'], int(record['pk_protect']), *record['city']))
+        common = (len(record['points']), record['priority'], record['destination'],
+                  record['source'], record['domain'])
+        if version == 7:
+            output.extend(struct.pack('<5iB3f', *common, int(record['pk_protect']), *record['city']))
+        else:
+            if record['pk_protect']:
+                raise ValueError("Cannot discard PK protection in a v6 server record")
+            output.extend(struct.pack('<5i3f', *common, *record['city']))
         for point in record['points']:
             output.extend(struct.pack('<3f', *point))
     return bytes(output)

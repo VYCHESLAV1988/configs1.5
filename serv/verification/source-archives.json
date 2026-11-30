@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "archives": [
+    {
+      "role": "client",
+      "file_id": "1R4FgLhpddbphD6eYFtJvPugXDJ243ROh",
+      "source_url": "https://drive.google.com/file/d/1R4FgLhpddbphD6eYFtJvPugXDJ243ROh/view",
+      "size_bytes": 787264978,
+      "sha256": "6f21260189e9787a63a8c78e9850f74b0c80acbd0020c79e08fdcdeee46fcac9",
+      "file_name": "maps-old.rar"
+    },
+    {
+      "role": "server",
+      "file_id": "1CddU6lisuGapR_yoPUQeolK-aw7akbRb",
+      "source_url": "https://drive.google.com/file/d/1CddU6lisuGapR_yoPUQeolK-aw7akbRb/view",
+      "size_bytes": 592592810,
+      "sha256": "732db7a2e53eab4c5286d5d08dad21e373f32ed08e982161e72d204d19e50ae7",
+      "file_name": "config-old.rar"
+    }
+  ],
+  "archive_entries_verified": true,
+  "all_regular_files_extracted": true,
+  "server_folder_count": 46,
+  "client_folder_count": 72,
+  "gs_conf_in_either_archive": false
+}

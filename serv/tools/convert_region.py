@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit and export the supplied PW region v5 client data to server format.
+"""Audit and export supplied PW region v4/v5 client data to server format.
 
 The source contract is CELRegionSet/CELRegion/CELTransportBox in el_region.cpp.
 Server record kind 0 means polygon; it is NOT the client polygon type.
@@ -103,8 +103,9 @@ def parse_client(data: bytes):
     t = Tokens(tokenize(data.decode('utf-16', errors='strict')))
     if t.pop()[0] != 'version':
         raise ValueError('Missing version token')
-    version = t.integer(5, 5)
-    stamp = t.integer(0, 2**32-1)
+    version = t.integer(4, 5)
+    # CELRegionSet casts GetNextTokenAsInt to unsigned int for the timestamp.
+    stamp = t.integer(-(2**31), 2**32-1) & 0xffffffff
     records, regions, transports = [], [], []
     while t.i < len(t.tokens):
         kind, line, quoted = t.pop()
@@ -123,7 +124,7 @@ def parse_client(data: bytes):
         elif kind.lower() == '[trans]':
             record = dict(kind='transport', index=len(transports), client_line=line,
                           destination_world=t.integer(0), source_world=t.integer(0),
-                          level_limit=t.integer(0), position=t.vector(),
+                          level_limit=t.integer(0) if version >= 5 else 1, position=t.vector(),
                           extents=t.vector(), target=t.vector())
             if any(v < 0 for v in record['extents']):
                 raise ValueError(f'Negative transport extent at line {line}')
@@ -135,19 +136,27 @@ def parse_client(data: bytes):
                 regions=regions, transports=transports)
 
 
-def record_bytes(record):
+def record_bytes(record, version=5):
     if record['kind'] == 'region':
         return struct.pack('<ii', 0, len(record['points'])) + b''.join(
             struct.pack('<3f', *p) for p in record['points'])
-    return struct.pack('<4i9f', 1, record['destination_world'],
-                       record['source_world'], record['level_limit'],
-                       *(record['position'] + record['extents'] + record['target']))
+    common = (1, record['destination_world'], record['source_world'])
+    vectors = record['position'] + record['extents'] + record['target']
+    if version == 4:
+        if record['level_limit'] != 1:
+            raise ValueError('Cannot discard a transport level limit in region v4')
+        return struct.pack('<3i9f', *common, *vectors)
+    if version != 5:
+        raise ValueError(f'Unsupported region version {version}')
+    return struct.pack('<4i9f', *common, record['level_limit'], *vectors)
 
 
 def serialize(model):
+    if model['version'] not in (4, 5):
+        raise ValueError(f"Unsupported region version {model['version']}")
     return struct.pack('<IiiI', model['version'], len(model['regions']),
                        len(model['transports']), model['timestamp']) + b''.join(
-                           record_bytes(r) for r in model['records'])
+                           record_bytes(r, model['version']) for r in model['records'])
 
 
 def parse_server(data: bytes):
@@ -163,7 +172,7 @@ def parse_server(data: bytes):
         return value
 
     version, nr, nt, stamp = read('<IiiI')
-    if version != 5 or not 0 <= nr <= 100000 or not 0 <= nt <= 100000:
+    if version not in (4, 5) or not 0 <= nr <= 100000 or not 0 <= nt <= 100000:
         raise ValueError('Unsupported binary header')
     records, regions, transports = [], [], []
     while len(regions) < nr or len(transports) < nt:
@@ -179,7 +188,8 @@ def parse_server(data: bytes):
         elif kind == 1:
             if len(transports) == nt:
                 raise ValueError(f'Excess transport at {start}')
-            dst, src, level = read('<3i')
+            dst, src = read('<2i')
+            level = read('<i')[0] if version >= 5 else 1
             record = dict(kind='transport', index=len(transports),
                           destination_world=dst, source_world=src, level_limit=level,
                           position=list(read('<3f')), extents=list(read('<3f')),
@@ -242,7 +252,7 @@ def main():
     out = a.output_dir / 'region.sev'
     out.write_bytes(candidate_bytes)
     report = dict(
-        status='converted_and_exhaustively_compared', format_version=5,
+        status='converted_and_exhaustively_compared', format_version=client['version'],
         source_contract=dict(repository='wladsoncedraz/Source-Server',
                              revision='960ba0f71e3ed75c48794e3a9e50d2c1ac29e41e',
                              files=['cgame/gs/template/el_region.cpp','cgame/gs/template/el_region.h'],

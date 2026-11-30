@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "file_name": "config-new-part2-review.zip",
+      "bytes": 767651756,
+      "sha256": "c582096843f804f0ff29eabd578dcdf72b3367cd98289fb0a157eba8e0b6e381",
+      "game_file_count": 1152,
+      "map_folders": 46,
+      "all_game_files_sha256_verified_after_zip_readback": true,
+      "server_runtime_ready": false
+    },
+    {
+      "file_name": "map-new-part2.zip",
+      "bytes": 817224757,
+      "sha256": "0cbd1dbcfa9710d02979eeadd69541821a87b2b5faf38ed6bd0c541653b8602d",
+      "game_file_count": 2948,
+      "map_folders": 72,
+      "all_game_files_sha256_verified_after_zip_readback": true,
+      "server_runtime_ready": false
+    }
+  ],
+  "download_parts": [
+    {
+      "file_name": "config-new-part2-review-01.zip",
+      "bytes": 384105221,
+      "sha256": "aa867b3fccf1937e841fa5ce65c09f0710ff514fa60dd8fe3b7f28dc235b4cdd",
+      "full_distribution": "config-new-part2-review.zip",
+      "part": 1,
+      "parts": 2,
+      "game_file_count": 576,
+      "all_game_files_sha256_verified_after_zip_readback": true
+    },
+    {
+      "file_name": "config-new-part2-review-02.zip",
+      "bytes": 384105343,
+      "sha256": "c37add86320ca01176586c6a07a5e0913f84dd7ef67fac378989cbbcb4f8a4d9",
+      "full_distribution": "config-new-part2-review.zip",
+      "part": 2,
+      "parts": 2,
+      "game_file_count": 576,
+      "all_game_files_sha256_verified_after_zip_readback": true
+    },
+    {
+      "file_name": "map-new-part2-01.zip",
+      "bytes": 408886523,
+      "sha256": "6330c85c8235cc62cbe3cf471d76743fa9453e5629e2ee09eeccf2c7ff178919",
+      "full_distribution": "map-new-part2.zip",
+      "part": 1,
+      "parts": 2,
+      "game_file_count": 1474,
+      "all_game_files_sha256_verified_after_zip_readback": true
+    },
+    {
+      "file_name": "map-new-part2-02.zip",
+      "bytes": 408886506,
+      "sha256": "278ae311281f6184219241ff0c7a740aca99177eb0b394c9added26808161a41",
+      "full_distribution": "map-new-part2.zip",
+      "part": 2,
+      "parts": 2,
+      "game_file_count": 1474,
+      "all_game_files_sha256_verified_after_zip_readback": true
+    }
+  ],
+  "extraction_note": "Для каждой стороны распаковать обе независимые ZIP-части -01.zip и -02.zip в одну папку, объединяя каталоги. Игровые файлы целые и распределены без повторов; одинаковые README-PART2.txt, README-PARTS.txt и verification присутствуют в обеих частях. Only the union of both parts reconstructs the full distribution."
+}
