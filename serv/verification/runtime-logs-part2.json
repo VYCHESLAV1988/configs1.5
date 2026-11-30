@@ -1,0 +1,1153 @@
+{
+  "schema_version": 1,
+  "analysis_date": "2026-11-30",
+  "status": "diagnosis_evidence_only_no_runtime_fix",
+  "input_archive": {
+    "name": "logs.zip",
+    "bytes": 129726,
+    "sha256": "7dd24ffab4d76dbfa8dce935c710c2b95df9453e14897d093a4325af298c7181"
+  },
+  "timestamp_basis": "Original log wall-clock timestamps; timezone and clock stability are not established.",
+  "privacy": {
+    "raw_logs_published": false,
+    "chat_content_analyzed": false,
+    "real_player_ids_names_accounts_hosts_addresses_included": false
+  },
+  "summary": {
+    "world_retreat_events": 3,
+    "world_entry_to_retreat_seconds": [
+      20,
+      16,
+      15
+    ],
+    "last_retreat": "2026-11-30 18:47:18",
+    "last_statinfom": "2026-11-30 18:43:00",
+    "last_statinfom_precedes_last_retreat_seconds": 258,
+    "exact_triggering_opcode": null,
+    "client_fps_cause": null,
+    "deployed_binary_matches_reference_source": null,
+    "prepared_files_installed_verified": false,
+    "reported_fps_from_user_screenshot": 21.9
+  },
+  "log_inventory": [
+    {
+      "file": "statinfod",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "utf-8",
+      "lines": 0,
+      "content_examined": true
+    },
+    {
+      "file": "statinfoh",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "utf-8",
+      "lines": 0,
+      "content_examined": true
+    },
+    {
+      "file": "statinfom",
+      "bytes": 293856,
+      "sha256": "79f3ced3cf60eac91ad90dc9144b2421144949b8f1c69fb2f98acce2c15d04c4",
+      "encoding": "utf-8",
+      "lines": 3728,
+      "content_examined": true
+    },
+    {
+      "file": "world2.cash",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "utf-8",
+      "lines": 0,
+      "content_examined": true
+    },
+    {
+      "file": "world2.chat",
+      "bytes": 379,
+      "sha256": "d7778e72331116631f9cef5f20b5d9a922bf4f93e9396598b468bfb457fed39b",
+      "encoding": "utf-8",
+      "lines": 3,
+      "content_examined": false
+    },
+    {
+      "file": "world2.err",
+      "bytes": 40477,
+      "sha256": "8e62f64bde73e1e00a69237162cb8987b4b0e45a15dd65eaccec058f20089aad",
+      "encoding": "utf-8",
+      "lines": 412,
+      "content_examined": true
+    },
+    {
+      "file": "world2.formatlog",
+      "bytes": 112882,
+      "sha256": "8f34ba201f791df40301931fa99f376dd1b0aa2775c87a08b22fb3398d683e2b",
+      "encoding": "utf-8",
+      "lines": 1002,
+      "content_examined": true
+    },
+    {
+      "file": "world2.log",
+      "bytes": 479875,
+      "sha256": "7a88918d9b2728f4cf0518c0ae29bb4476c3f4be77c18a0e02de71a27d8f22f6",
+      "encoding": "gb18030",
+      "lines": 4582,
+      "content_examined": true
+    },
+    {
+      "file": "world2.trace",
+      "bytes": 977339,
+      "sha256": "1bc8ca568e49009dfae2ebda1e6eb6721dd181682822667ce0cd2a71bd596598",
+      "encoding": "utf-8",
+      "lines": 11190,
+      "content_examined": true
+    }
+  ],
+  "world_runtime_identity_evidence": [
+    {
+      "file": "world2.trace",
+      "line": 9757,
+      "time": "2026-11-29 18:44:24",
+      "meaning": "gameserver 1 registers worldtag 1 with bounds (-4096,4096,5632,-5632)."
+    },
+    {
+      "file": "world2.trace",
+      "line": 11024,
+      "time": "2026-11-30 18:44:45",
+      "meaning": "gameserver 1 registers worldtag 1 with same bounds before latest P1 session."
+    },
+    {
+      "file": "world2.trace",
+      "line": 11124,
+      "time": "2026-11-30 18:46:54",
+      "subject": "P1",
+      "meaning": "GetRole assigns P1 to gameserver 1."
+    },
+    {
+      "file": "world2.log",
+      "line": 4384,
+      "time": "2026-11-30 18:46:54",
+      "subject": "P1",
+      "meaning": "P1 login records origin/server 1; correlated with GetRole server1 and registration."
+    },
+    {
+      "file": "world2.log",
+      "line": 4392,
+      "time": "2026-11-30 18:47:03",
+      "subject": "P1",
+      "meaning": "P1 enters safe zone at native XZ (1476.769531,775.199524)."
+    },
+    {
+      "file": "world2.trace",
+      "line": 11167,
+      "time": "2026-11-30 18:48:23",
+      "subject": "P1",
+      "meaning": "P1 disconnect announces gsid=1."
+    },
+    {
+      "file": "world2.log",
+      "line": 3748,
+      "time": "2026-11-29 19:07:03",
+      "subject": "P1",
+      "meaning": "P1 moved to server 1; preceding line3747 records leaving instance worldtag161."
+    }
+  ],
+  "supplied_configuration_comparison": {
+    "file_name": "gs.conf",
+    "bytes": 69024,
+    "sha256": "4cedbf7319cb14fa7d543a3f7b7c41c364d6eb1738ff448d8b4a874e4a09e5b2",
+    "profile": {
+      "section": "World_gs01",
+      "line": 85,
+      "server_name": "gs01",
+      "map_name": "world",
+      "base_path": "world/",
+      "tag": 1,
+      "index": 1,
+      "active": true,
+      "terrain": {
+        "nAreaWidth": 512,
+        "nAreaHeight": 512,
+        "nNumAreas": 88,
+        "nNumCols": 8,
+        "nNumRows": 11,
+        "vGridSize": 2.0,
+        "vHeightMin": 0.0,
+        "vHeightMax": 800.0,
+        "szMapPath": "map"
+      }
+    },
+    "bounds_match": true,
+    "interpretation": "Logged server ID1/worldtag1 and 8192x11264 extent match supplied World_gs01/Terrain_gs01. No logged launch command, alias resolution or effective config hash proves exact process name/base_path."
+  },
+  "retreat_events": [
+    {
+      "file": "world2.log",
+      "line": 3768,
+      "timestamp": "2026-11-29 19:07:23",
+      "player_alias": "P1",
+      "message_redacted": "O jogador P1 foi colocado no modo recuando estado.",
+      "world_entry": {
+        "line": 3748,
+        "timestamp": "2026-11-29 19:07:03",
+        "kind": "switch_gameserver_101_to_1",
+        "gameserver_id": 1
+      },
+      "seconds_after_world_entry": 20,
+      "task_client_log_entries": [
+        {
+          "line": 3757,
+          "timestamp": "2026-11-29 19:07:10",
+          "task_id": 32336,
+          "task_reason": 4
+        },
+        {
+          "line": 3760,
+          "timestamp": "2026-11-29 19:07:23",
+          "task_id": 32338,
+          "task_reason": 1
+        }
+      ],
+      "task_client_log_entry_count": 2,
+      "check_prerequisite_log_entry_count": 1,
+      "waypoint_activation_log_counts_by_waypoint_id": {
+        "3801": 2,
+        "3802": 2,
+        "3803": 2,
+        "9044": 2
+      },
+      "forced_sync_entries_in_this_window": 0
+    },
+    {
+      "file": "world2.log",
+      "line": 3801,
+      "timestamp": "2026-11-29 19:18:35",
+      "player_alias": "P1",
+      "message_redacted": "O jogador P1 foi colocado no modo recuando estado.",
+      "world_entry": {
+        "line": 3787,
+        "timestamp": "2026-11-29 19:18:19",
+        "kind": "enter_world",
+        "gameserver_id": 1
+      },
+      "seconds_after_world_entry": 16,
+      "task_client_log_entries": [
+        {
+          "line": 3797,
+          "timestamp": "2026-11-29 19:18:21",
+          "task_id": 0,
+          "task_reason": 7
+        },
+        {
+          "line": 3798,
+          "timestamp": "2026-11-29 19:18:22",
+          "task_id": 0,
+          "task_reason": 8
+        },
+        {
+          "line": 3799,
+          "timestamp": "2026-11-29 19:18:22",
+          "task_id": 0,
+          "task_reason": 9
+        },
+        {
+          "line": 3800,
+          "timestamp": "2026-11-29 19:18:22",
+          "task_id": 0,
+          "task_reason": 12
+        }
+      ],
+      "task_client_log_entry_count": 4,
+      "check_prerequisite_log_entry_count": 0,
+      "waypoint_activation_log_counts_by_waypoint_id": {
+        "3801": 2,
+        "3802": 2,
+        "3803": 2,
+        "9044": 2
+      },
+      "forced_sync_entries_in_this_window": 0
+    },
+    {
+      "file": "world2.log",
+      "line": 4574,
+      "timestamp": "2026-11-30 18:47:18",
+      "player_alias": "P1",
+      "message_redacted": "O jogador P1 foi colocado no modo recuando estado.",
+      "world_entry": {
+        "line": 4391,
+        "timestamp": "2026-11-30 18:47:03",
+        "kind": "enter_world",
+        "gameserver_id": 1
+      },
+      "seconds_after_world_entry": 15,
+      "task_client_log_entries": [
+        {
+          "line": 4417,
+          "timestamp": "2026-11-30 18:47:05",
+          "task_id": 0,
+          "task_reason": 7
+        },
+        {
+          "line": 4418,
+          "timestamp": "2026-11-30 18:47:05",
+          "task_id": 0,
+          "task_reason": 8
+        },
+        {
+          "line": 4419,
+          "timestamp": "2026-11-30 18:47:06",
+          "task_id": 0,
+          "task_reason": 9
+        },
+        {
+          "line": 4420,
+          "timestamp": "2026-11-30 18:47:06",
+          "task_id": 0,
+          "task_reason": 12
+        },
+        {
+          "line": 4566,
+          "timestamp": "2026-11-30 18:47:17",
+          "task_id": 26830,
+          "task_reason": 1
+        }
+      ],
+      "task_client_log_entry_count": 5,
+      "check_prerequisite_log_entry_count": 145,
+      "waypoint_activation_log_counts_by_waypoint_id": {
+        "3801": 6,
+        "3802": 6,
+        "3803": 6,
+        "9044": 6
+      },
+      "forced_sync_entries_in_this_window": 0
+    }
+  ],
+  "forced_position_sync_events": [
+    {
+      "file": "world2.log",
+      "line": 1988,
+      "timestamp": "2026-11-28 12:39:29",
+      "player_alias": "P1",
+      "server_position": [
+        -729.377197,
+        44.289997,
+        -248.296768
+      ]
+    },
+    {
+      "file": "world2.log",
+      "line": 2242,
+      "timestamp": "2026-11-28 14:05:13",
+      "player_alias": "P1",
+      "server_position": [
+        -734.28772,
+        38.800781,
+        -318.298798
+      ]
+    },
+    {
+      "file": "world2.log",
+      "line": 2907,
+      "timestamp": "2026-11-28 15:22:12",
+      "player_alias": "P2",
+      "server_position": [
+        -722.98175,
+        44.897736,
+        -271.572693
+      ]
+    },
+    {
+      "file": "world2.log",
+      "line": 2908,
+      "timestamp": "2026-11-28 15:22:13",
+      "player_alias": "P2",
+      "server_position": [
+        -724.039551,
+        44.87973,
+        -270.966797
+      ]
+    },
+    {
+      "file": "world2.log",
+      "line": 3200,
+      "timestamp": "2026-11-28 16:08:43",
+      "player_alias": "P1",
+      "server_position": [
+        -734.779968,
+        44.536003,
+        -248.504257
+      ]
+    },
+    {
+      "file": "world2.log",
+      "line": 3710,
+      "timestamp": "2026-11-29 19:03:02",
+      "player_alias": "P1",
+      "server_position": [
+        -657.069824,
+        33.94062,
+        -328.607452
+      ]
+    }
+  ],
+  "reference_code_comparison": {
+    "reference_revision": "960ba0f71e3ed75c48794e3a9e50d2c1ac29e41e",
+    "literal_match": false,
+    "matching_basis": "The running logs are localized Portuguese. Their retreat and forced-sync wording is semantically equivalent to the Chinese reference logs. Exact Portuguese strings are absent from all reference source files. Therefore the source explains the mechanism, but does not establish deployed build identity or exact deployed thresholds.",
+    "retreat_source": {
+      "path": "cgame/gs/playerctrl.cpp",
+      "lines": [
+        202,
+        222
+      ],
+      "url": "https://github.com/wladsoncedraz/Source-Server/blob/960ba0f71e3ed75c48794e3a9e50d2c1ac29e41e/cgame/gs/playerctrl.cpp",
+      "log_line": 216,
+      "error43_send_line": 217,
+      "reference_behavior": "Decrease banish counter; subtract10 from load, floor0; if resulting load >=450, emit temporary-banish INFO and error43 on entry, set banish counter15."
+    },
+    "load_increment_source": {
+      "path": "cgame/gs/player_imp.h",
+      "lines": [
+        846,
+        859
+      ],
+      "url": "https://github.com/wladsoncedraz/Source-Server/blob/960ba0f71e3ed75c48794e3a9e50d2c1ac29e41e/cgame/gs/player_imp.h",
+      "reference_behavior": "CheckBanish adds1 for each checked command. If already restricted, it adds (banish_counter >>2)+2 and rejects the command."
+    },
+    "unknown_command_source": {
+      "path": "cgame/gs/playercmd.cpp",
+      "lines": [
+        4047,
+        4051
+      ],
+      "url": "https://github.com/wladsoncedraz/Source-Server/blob/960ba0f71e3ed75c48794e3a9e50d2c1ac29e41e/cgame/gs/playercmd.cpp",
+      "reference_behavior": "Unknown non-debug command adds10 and writes through __PRINTF, not GLog. Supplied world2.trace has no gamed entries and is not a full gamed stdout capture."
+    },
+    "forced_sync_source": {
+      "path": "cgame/gs/actsession.cpp",
+      "lines": [
+        176,
+        240
+      ],
+      "url": "https://github.com/wladsoncedraz/Source-Server/blob/960ba0f71e3ed75c48794e3a9e50d2c1ac29e41e/cgame/gs/actsession.cpp",
+      "reference_behavior": "Invalid height, suspicious movement/phase checks can lead to forced-sync INFO at225, seq+100, position trace packet, and pending-session clear. The forced-sync line alone does not distinguish height, collision, speed or phase failure."
+    },
+    "waypoint_log_source": {
+      "path": "cgame/gs/player.cpp",
+      "lines": [
+        23967,
+        23989
+      ],
+      "url": "https://github.com/wladsoncedraz/Source-Server/blob/960ba0f71e3ed75c48794e3a9e50d2c1ac29e41e/cgame/gs/player.cpp",
+      "reference_behavior": "ActivateRegionWayPoints loops supplied waypoints and logs each match before ActivateWaypoint, which itself returns early for already-active waypoints (player_imp.h1976..1983). Thus24 repeated activation log records do not establish24 separate received packets or repeated network activation replies."
+    }
+  },
+  "command_findings": [
+    "All three logged retreat activations occur in WORLD:20s after transfer from server101/instance161 to server1,16s and15s after subsequent enter_world.",
+    "The latest connection begins18:46:54 and reaches enter_world18:47:03; retreat occurs18:47:18. This is24s after connection and15s after entry.",
+    "Task26830 processing completes one second before the last retreat, but the logs do not establish causation. Another retreat window contains0 CheckPrerequisite logs and only4 logged task-client reasons.",
+    "The last window contains145 prerequisite checks and5 task-client log entries. These are different events and neither is a complete C2S packet count or load histogram.",
+    "Repeated activation requests for four waypoint IDs are visible. Their frequency merits correlation with packet telemetry, but the reference logs each loop item before deduplication, so they cannot explain the exact load by themselves.",
+    "Six forced-position synchronizations are recorded earlier; none is recorded on November30 or inside the three immediate WORLD-entry-to-retreat windows. Absence from these files does not establish absence in the client session.",
+    "world2.trace contains no gamed service records. There is no C2S opcode histogram, packet-cost breakdown, numeric load_stats value, banish remaining value, or gamed stdout capture in the provided logs.",
+    "No client frame-time, GPU, CPU or render statistics are present in the inspected server files, so the21.9FPS cause cannot be determined from them."
+  ],
+  "terrain_sampling": {
+    "input_config_sha256": "4cedbf7319cb14fa7d543a3f7b7c41c364d6eb1738ff448d8b4a874e4a09e5b2",
+    "method": "Configured source/prepared HMAP and client grid sampled with reference CTerrain::GetHeightAt float32 arithmetic; no live deployment assertion",
+    "limitations": [
+      "Saved positions are not exact positions at retreat time.",
+      "Installed server terrain hashes and runtime build were not supplied.",
+      "Client sample uses server reference triangle interpolation, not an executed client."
+    ],
+    "points": [
+      {
+        "source": "world2.formatlog:1000",
+        "time": "2026-11-30 18:48:25",
+        "x": 1472.52832,
+        "y": 219.781464,
+        "z": 775.540283,
+        "tile": 38,
+        "client_height_reference_interpolation": 219.60784912109375,
+        "original_server_height": 219.60784912109375,
+        "prepared_server_height": 219.60784912109375,
+        "original_prepared_tile_bytes_identical": true,
+        "character_y_minus_original_terrain": 0.17361487890624971
+      },
+      {
+        "source": "world2.formatlog:907",
+        "x": 1481.626343,
+        "y": 219.781464,
+        "z": 774.343872,
+        "tile": 38,
+        "client_height_reference_interpolation": 219.60784912109375,
+        "original_server_height": 219.60784912109375,
+        "prepared_server_height": 219.60784912109375,
+        "original_prepared_tile_bytes_identical": true,
+        "character_y_minus_original_terrain": 0.17361487890624971,
+        "time": "2026-11-29 19:14:43"
+      }
+    ]
+  },
+  "resource_loading_coverage": {
+    "geometry_file_or_loader_names": {
+      "pattern": "hmap|wmap|\\.bht|npcgen|precinct|\\.sev|watermap|terrain|height",
+      "matches_by_file": {
+        "statinfod": 0,
+        "statinfoh": 0,
+        "statinfom": 0,
+        "world2.cash": 0,
+        "world2.err": 0,
+        "world2.formatlog": 0,
+        "world2.log": 0,
+        "world2.trace": 0
+      }
+    },
+    "config_path_or_alias": {
+      "pattern": "base_path|szMapPath|gs\\.conf|\\.alias|servername|gs01|gs02",
+      "matches_by_file": {
+        "statinfod": 0,
+        "statinfoh": 0,
+        "statinfom": 0,
+        "world2.cash": 0,
+        "world2.err": 0,
+        "world2.formatlog": 0,
+        "world2.log": 0,
+        "world2.trace": 0
+      }
+    },
+    "client_or_server_binary_version": {
+      "pattern": "build.?version|server.?version|client.?version|gamed.?version",
+      "matches_by_file": {
+        "statinfod": 0,
+        "statinfoh": 0,
+        "statinfom": 0,
+        "world2.cash": 0,
+        "world2.err": 0,
+        "world2.formatlog": 0,
+        "world2.log": 0,
+        "world2.trace": 0
+      }
+    }
+  },
+  "misleading_version_or_loader_matches": [
+    {
+      "file": "world2.trace",
+      "line": 38,
+      "time": "2026-11-27 21:13:18",
+      "meaning": "AuthdVersion return0/version1 is authentication protocol output; not a game binary identity."
+    },
+    {
+      "file": "world2.log",
+      "line": 22,
+      "time": "2026-11-27 21:13:18",
+      "meaning": "DBMapPasswordLoad is database map-password data; not HMAP or NPC map resources."
+    }
+  ],
+  "installed_terrain_proof_limits": [
+    "The logs prove runtime retreat events in the world-tag1 session; no line ties them to HMAP checksum or height comparison.",
+    "The saved point belongs to unchanged tile38 under supplied config. It is not the exact target position at any retreat.",
+    "Absence of geometry-loader filenames/messages in these logs is not proof that resource loading succeeded or failed. Console/stdout startup output may be outside this set.",
+    "No supplied log records binary commit/hash, alias argument, effective gs.conf path/hash, or loaded HMAP hashes. Installation of the 21 corrected HMAP files is unproven.",
+    "Error43/command-flood and other movement mechanisms must be assessed separately; static terrain mismatch is not proved to be the cause of these three retreat events."
+  ],
+  "static_npc_density": {
+    "source": "serv/config/world/npcgen.data",
+    "sha256": "707958a3e0bf7874890faa40e6e4562d27826c7f7a031e944e8033269162dbca",
+    "bytes": 2495149,
+    "prepared_bytes_identical": true,
+    "format_version": 10,
+    "parser_exact_eof": true,
+    "parser_counts": {
+      "npc_areas": 14630,
+      "npc_generators": 18710,
+      "resource_areas": 2524,
+      "resources": 4549,
+      "dynamic_objects": 1480,
+      "controllers": 509
+    },
+    "parser_error_count": 0,
+    "point_xyz": [
+      1472.52832,
+      219.781464,
+      775.540283
+    ],
+    "point_kind": "last saved P1 point; not exact retreat position",
+    "distance_basis": "horizontal XZ; each rectangular spawn footprint uses center +/- full extent / 2 per native base_spawner::SetRegion; direction does not rotate these extents",
+    "count_basis": "sum_dwNum is formal configured NPC number from generator rows; area_iMaxNum is total-generation limit, not observed live count",
+    "radii": [
+      {
+        "radius_m": 50,
+        "center_within": {
+          "area_count": 7,
+          "generator_record_count": 7,
+          "sum_dwNum": 10,
+          "sum_area_iMaxNum": 0,
+          "unique_npc_ids": 5,
+          "controller_states": {
+            "default_controller_0": {
+              "areas": 3,
+              "generator_records": 3,
+              "sum_dwNum": 3
+            },
+            "initially_disabled": {
+              "areas": 4,
+              "generator_records": 4,
+              "sum_dwNum": 7
+            }
+          }
+        },
+        "spawn_footprint_intersects": {
+          "area_count": 11,
+          "generator_record_count": 11,
+          "sum_dwNum": 18,
+          "sum_area_iMaxNum": 0,
+          "unique_npc_ids": 5,
+          "controller_states": {
+            "default_controller_0": {
+              "areas": 3,
+              "generator_records": 3,
+              "sum_dwNum": 3
+            },
+            "initially_disabled": {
+              "areas": 8,
+              "generator_records": 8,
+              "sum_dwNum": 15
+            }
+          }
+        }
+      },
+      {
+        "radius_m": 100,
+        "center_within": {
+          "area_count": 30,
+          "generator_record_count": 30,
+          "sum_dwNum": 41,
+          "sum_area_iMaxNum": 0,
+          "unique_npc_ids": 20,
+          "controller_states": {
+            "default_controller_0": {
+              "areas": 9,
+              "generator_records": 9,
+              "sum_dwNum": 9
+            },
+            "initially_disabled": {
+              "areas": 19,
+              "generator_records": 19,
+              "sum_dwNum": 30
+            },
+            "initially_enabled": {
+              "areas": 2,
+              "generator_records": 2,
+              "sum_dwNum": 2
+            }
+          }
+        },
+        "spawn_footprint_intersects": {
+          "area_count": 32,
+          "generator_record_count": 32,
+          "sum_dwNum": 45,
+          "sum_area_iMaxNum": 0,
+          "unique_npc_ids": 20,
+          "controller_states": {
+            "default_controller_0": {
+              "areas": 9,
+              "generator_records": 9,
+              "sum_dwNum": 9
+            },
+            "initially_disabled": {
+              "areas": 21,
+              "generator_records": 21,
+              "sum_dwNum": 34
+            },
+            "initially_enabled": {
+              "areas": 2,
+              "generator_records": 2,
+              "sum_dwNum": 2
+            }
+          }
+        }
+      },
+      {
+        "radius_m": 150,
+        "center_within": {
+          "area_count": 78,
+          "generator_record_count": 82,
+          "sum_dwNum": 99,
+          "sum_area_iMaxNum": 0,
+          "unique_npc_ids": 42,
+          "controller_states": {
+            "default_controller_0": {
+              "areas": 21,
+              "generator_records": 25,
+              "sum_dwNum": 25
+            },
+            "initially_disabled": {
+              "areas": 53,
+              "generator_records": 53,
+              "sum_dwNum": 70
+            },
+            "initially_enabled": {
+              "areas": 4,
+              "generator_records": 4,
+              "sum_dwNum": 4
+            }
+          }
+        },
+        "spawn_footprint_intersects": {
+          "area_count": 80,
+          "generator_record_count": 86,
+          "sum_dwNum": 103,
+          "sum_area_iMaxNum": 0,
+          "unique_npc_ids": 42,
+          "controller_states": {
+            "default_controller_0": {
+              "areas": 23,
+              "generator_records": 29,
+              "sum_dwNum": 29
+            },
+            "initially_disabled": {
+              "areas": 53,
+              "generator_records": 53,
+              "sum_dwNum": 70
+            },
+            "initially_enabled": {
+              "areas": 4,
+              "generator_records": 4,
+              "sum_dwNum": 4
+            }
+          }
+        }
+      }
+    ],
+    "nearby_duplicate_keys": [],
+    "duplicate_definition": "same XYZ center, full extents, area type, controller and NPC ID; duplicated key does not by itself establish unintended duplication",
+    "limitations": [
+      "No live NPC census, controller state, visibility, client entity-query opcode statistics or FPS attribution can be derived from static npcgen.data.",
+      "Potential footprint intersection does not mean all dwNum entities lie inside the radius.",
+      "Terrain areas derive runtime Y from terrain; horizontal density ignores vertical visibility and patrol motion."
+    ],
+    "native_reference": {
+      "repository": "https://github.com/wladsoncedraz/Source-Server",
+      "revision": "960ba0f71e3ed75c48794e3a9e50d2c1ac29e41e",
+      "files": {
+        "cgame/gs/template/npcgendata.h": "76-143",
+        "cgame/gs/npcgenerator.cpp": "3550-3590,3748-3753,4206-4225",
+        "cgame/gs/npcgenerator.h": "1012-1016"
+      }
+    }
+  },
+  "performance": {
+    "conclusions": [
+      "The supplied files do not establish a sustained CPU bottleneck, slow simulation tick or client FPS cause.",
+      "The supplied GNET gamed queue snapshots show small historical queue maxima, but do not measure the separate game simulation ONET pool or task execution duration.",
+      "A single 59-second wall-clock checkpoint interval coincides with trace silence across services; it is an anomaly, not proof that database I/O consumed 59 seconds.",
+      "Connection-loss events are present, but recurring explicit SIGUSR1 shutdown sequences prevent treating every loss as an unexplained crash or overload.",
+      "The final 18:49 shutdown occurs after the parent-reviewed retreat at18:47:18 and logout at18:48:25; it cannot explain an earlier retreat as a future causal event."
+    ],
+    "statinfom": {
+      "field_order": [
+        "max",
+        "min",
+        "last_sample",
+        "count",
+        "sum"
+      ],
+      "semantics": "Reference source emits cumulative counters without resetting them at the nominal five-minute report. Do not sum snapshots. last_sample is the last observed value, not a fresh report-time measurement. Min uses a zero sentinel.",
+      "metrics": [
+        "AllOnlineUsers",
+        "DealedTask",
+        "LogoutAbnormal",
+        "LogoutNormal",
+        "Money",
+        "OnlineUsers",
+        "Poll",
+        "Protocols",
+        "RemoteOnlineUsers",
+        "TaskQueueSize"
+      ],
+      "task_queue_by_service": {
+        "gamed": {
+          "snapshots": 229,
+          "last_sample_zero_count": 229,
+          "last_sample_min": 0,
+          "last_sample_max": 0,
+          "largest_reported_cumulative_max": 9,
+          "peak_evidence": {
+            "file": "statinfom",
+            "line": 2773,
+            "timestamp": "2026-11-28 15:48:00"
+          },
+          "largest_snapshot_cumulative_mean": 0.023067522150931868,
+          "mean_peak_evidence": {
+            "file": "statinfom",
+            "line": 2932,
+            "timestamp": "2026-11-28 16:32:59"
+          }
+        },
+        "gamedbd": {
+          "snapshots": 116,
+          "last_sample_zero_count": 116,
+          "last_sample_min": 0,
+          "last_sample_max": 0,
+          "largest_reported_cumulative_max": 12,
+          "peak_evidence": {
+            "file": "statinfom",
+            "line": 16,
+            "timestamp": "2026-11-27 23:03:00"
+          },
+          "largest_snapshot_cumulative_mean": 0.03334402051939724,
+          "mean_peak_evidence": {
+            "file": "statinfom",
+            "line": 339,
+            "timestamp": "2026-11-28 08:38:01"
+          }
+        },
+        "gdeliveryd": {
+          "snapshots": 116,
+          "last_sample_zero_count": 115,
+          "last_sample_min": 0,
+          "last_sample_max": 1,
+          "largest_reported_cumulative_max": 10,
+          "peak_evidence": {
+            "file": "statinfom",
+            "line": 24,
+            "timestamp": "2026-11-27 23:03:00"
+          },
+          "largest_snapshot_cumulative_mean": 0.26066350710900477,
+          "mean_peak_evidence": {
+            "file": "statinfom",
+            "line": 361,
+            "timestamp": "2026-11-28 08:38:02"
+          }
+        },
+        "gfaction": {
+          "snapshots": 116,
+          "last_sample_zero_count": 116,
+          "last_sample_min": 0,
+          "last_sample_max": 0,
+          "largest_reported_cumulative_max": 4,
+          "peak_evidence": {
+            "file": "statinfom",
+            "line": 28,
+            "timestamp": "2026-11-27 23:03:00"
+          },
+          "largest_snapshot_cumulative_mean": 0.03880597014925373,
+          "mean_peak_evidence": {
+            "file": "statinfom",
+            "line": 353,
+            "timestamp": "2026-11-28 08:38:02"
+          }
+        },
+        "glinkd-1": {
+          "snapshots": 116,
+          "last_sample_zero_count": 100,
+          "last_sample_min": 0,
+          "last_sample_max": 4,
+          "largest_reported_cumulative_max": 41,
+          "peak_evidence": {
+            "file": "statinfom",
+            "line": 3459,
+            "timestamp": "2026-11-29 19:23:00"
+          },
+          "largest_snapshot_cumulative_mean": 0.9826202102126955,
+          "mean_peak_evidence": {
+            "file": "statinfom",
+            "line": 2879,
+            "timestamp": "2026-11-28 16:12:59"
+          }
+        },
+        "uniquenamed": {
+          "snapshots": 116,
+          "last_sample_zero_count": 116,
+          "last_sample_min": 0,
+          "last_sample_max": 0,
+          "largest_reported_cumulative_max": 1,
+          "peak_evidence": {
+            "file": "statinfom",
+            "line": 8,
+            "timestamp": "2026-11-27 23:02:59"
+          },
+          "largest_snapshot_cumulative_mean": 0.0004025224741714746,
+          "mean_peak_evidence": {
+            "file": "statinfom",
+            "line": 3510,
+            "timestamp": "2026-11-30 18:13:00"
+          }
+        }
+      },
+      "gamed_identity_limit": "Two game instances share the gamed logger; rows have no process ID or server instance ID. Repeated timestamps and counter resets cannot reliably be assigned to an individual instance.",
+      "task_semantics": "TaskQueueSize samples the GNET pending queue before admission; DealedTask increments before Run(); Poll counts network poll operations; Protocols counts protocol dispatches. None measures tick time or client FPS."
+    },
+    "delivery_status": {
+      "samples": 2113,
+      "online_histogram": {
+        "0": 1201,
+        "1": 839,
+        "2": 73
+      },
+      "fake_limit_histogram": {
+        "6000": 2113
+      },
+      "reported_load_histogram": {
+        "0": 2113
+      },
+      "max_online_evidence": {
+        "file": "world2.trace",
+        "line": 7788,
+        "timestamp": "2026-11-28 15:09:39"
+      },
+      "load_semantics": "Reference computes integer online*200/fake_player_limit, capped200. load=0 at0..2 online and fake limit6000 is expected and is not0%CPU."
+    },
+    "game_online_samples": {
+      "1": {
+        "samples": 154,
+        "online_histogram": {
+          "0": 152,
+          "1": 2
+        },
+        "maximum_evidence": {
+          "file": "world2.log",
+          "line": 3769,
+          "timestamp": "2026-11-29 19:09:04"
+        }
+      },
+      "101": {
+        "samples": 150,
+        "online_histogram": {
+          "0": 85,
+          "1": 60,
+          "2": 5
+        },
+        "maximum_evidence": {
+          "file": "world2.log",
+          "line": 2889,
+          "timestamp": "2026-11-28 15:15:54"
+        }
+      }
+    },
+    "checkpoints": {
+      "gamedbd": {
+        "matched_pairs": 684,
+        "timestamp_delta_seconds_histogram": {
+          "0.0": 642,
+          "1.0": 42
+        },
+        "unmatched_begin_count": 0,
+        "unmatched_end_count": 0,
+        "largest_interval": {
+          "seconds": 1.0,
+          "begin": {
+            "file": "world2.trace",
+            "line": 1062,
+            "timestamp": "2026-11-28 06:16:15"
+          },
+          "end": {
+            "file": "world2.trace",
+            "line": 1063,
+            "timestamp": "2026-11-28 06:16:16"
+          }
+        }
+      },
+      "uniquenamed": {
+        "matched_pairs": 684,
+        "timestamp_delta_seconds_histogram": {
+          "0.0": 674,
+          "1.0": 9,
+          "59.0": 1
+        },
+        "unmatched_begin_count": 0,
+        "unmatched_end_count": 0,
+        "largest_interval": {
+          "seconds": 59.0,
+          "begin": {
+            "file": "world2.trace",
+            "line": 3825,
+            "timestamp": "2026-11-28 10:28:43"
+          },
+          "end": {
+            "file": "world2.trace",
+            "line": 3835,
+            "timestamp": "2026-11-28 10:29:42"
+          }
+        }
+      }
+    },
+    "checkpoint_anomaly": {
+      "trace_silence_after_line": 3825,
+      "next_trace_line": 3826,
+      "next_timestamp": "2026-11-28 10:29:42",
+      "coincident_drop_player_evidence": {
+        "file": "world2.trace",
+        "line": 3830,
+        "timestamp": "2026-11-28 10:29:42"
+      },
+      "interpretation": "Observed log timestamp interval59s. Possible process/VM pause, clock adjustment, logger delay or I/O stall cannot be separated without host metrics and stdout. It predates the Nov30 retreat and is not evidence for its cause."
+    },
+    "connection_events": {
+      "error_rows": 412,
+      "categories": {
+        "delivery_connection_loss": 275,
+        "db_connection_loss_delivery": 27,
+        "link_disconnect_gameserver": 35,
+        "delivery_erase_gameserver": 50,
+        "link_disconnect_gameserver_drop_all_players": 25
+      },
+      "by_date": {
+        "2026-11-27": 172,
+        "2026-11-28": 222,
+        "2026-11-29": 2,
+        "2026-11-30": 16
+      },
+      "sigusr1_quit_messages": 56,
+      "sigusr1_services": {
+        "uniquenamed": 28,
+        "gamedbd": 28
+      },
+      "last_shutdown": {
+        "errors_begin": {
+          "file": "world2.err",
+          "line": 407,
+          "timestamp": "2026-11-30 18:49:00"
+        },
+        "errors_end": {
+          "file": "world2.err",
+          "line": 412,
+          "timestamp": "2026-11-30 18:49:16"
+        },
+        "explicit_quit_messages": [
+          {
+            "file": "world2.log",
+            "line": 4581,
+            "timestamp": "2026-11-30 18:49:16"
+          },
+          {
+            "file": "world2.log",
+            "line": 4582,
+            "timestamp": "2026-11-30 18:49:17"
+          }
+        ]
+      },
+      "caution": "Counts are log events, not unique outages or crashes. Connection loss during a coordinated explicit quit is not independent evidence of CPU overload."
+    },
+    "unique_data_write_timeouts": {
+      "count": 12,
+      "first": {
+        "file": "world2.log",
+        "line": 74,
+        "timestamp": "2026-11-27 22:22:31"
+      },
+      "last": {
+        "file": "world2.log",
+        "line": 85,
+        "timestamp": "2026-11-27 22:22:31"
+      },
+      "reference_timeout_seconds": 30,
+      "interpretation": "Pending UniqueData writes were retried; this is interservice synchronisation evidence, not a measured slow simulation frame."
+    },
+    "no_matching_diagnostic_messages": {
+      "OnAddTask failed": 0,
+      "cpu": 0,
+      "thread": 0,
+      "heartbeat": 0,
+      "latency": 0,
+      "tick": 0,
+      "fps": 0,
+      "elapsed": 0,
+      "overflow": 0
+    },
+    "unmeasured": [
+      "CPU per core and process, VM steal, memory/swap/OOM",
+      "Disk latency and I/O queues",
+      "Simulation tick duration and ONET game task queue",
+      "Network RTT, loss and jitter",
+      "Client GPU/frame time/FPS",
+      "Exact deployed binary revision and logger changes"
+    ],
+    "next_evidence": "For a new reproduction record the exact symptom timestamp and per-process CPU/VM/disk metrics alongside the game stdout tick/thread diagnostics and client frame time; correlate these before choosing a bottleneck fix.",
+    "native_reference": {
+      "repository": "wladsoncedraz/Source-Server",
+      "revision": "960ba0f71e3ed75c48794e3a9e50d2c1ac29e41e",
+      "deployment_identity_verified": false,
+      "evidence": [
+        {
+          "file": "share/common/log.h",
+          "line": 66,
+          "meaning": "STAT max:min:cur:cnt:sum field order"
+        },
+        {
+          "file": "share/common/log.h",
+          "line": 114,
+          "meaning": "Cumulative counters deliberately not reset"
+        },
+        {
+          "file": "share/common/statistic.h",
+          "line": 98,
+          "meaning": "delta updates last value/count/sum/max/min"
+        },
+        {
+          "file": "share/common/thread.h",
+          "line": 121,
+          "meaning": "GNET pending queue sample before admission"
+        },
+        {
+          "file": "share/common/thread.h",
+          "line": 262,
+          "meaning": "DealedTask count before task Run"
+        },
+        {
+          "file": "share/io/pollio.h",
+          "line": 498,
+          "meaning": "Network Poll count"
+        },
+        {
+          "file": "share/io/protocol.h",
+          "line": 202,
+          "meaning": "Decoded protocol count"
+        },
+        {
+          "file": "cnet/gdeliveryd/gdeliveryserver.cpp",
+          "line": 114,
+          "meaning": "Player-count load formula"
+        },
+        {
+          "file": "share/storage/storagecdb.h",
+          "line": 931,
+          "meaning": "Checkpoint begin/end logging around checkpoint"
+        },
+        {
+          "file": "share/storage/storagebdb.h",
+          "line": 986,
+          "meaning": "Alternate storage checkpoint begin/end"
+        },
+        {
+          "file": "share/storage/storagewdb.h",
+          "line": 717,
+          "meaning": "Alternate storage checkpoint begin/end"
+        },
+        {
+          "file": "cgame/gs/start.cpp",
+          "line": 248,
+          "meaning": "Game ONET logic thread pool is separate"
+        },
+        {
+          "file": "cgame/gs/start.cpp",
+          "line": 267,
+          "meaning": "Game tick/thread diagnostics go to stdout through PRINTINFO"
+        },
+        {
+          "file": "cgame/gs/uniquedataclient.cpp",
+          "line": 71,
+          "meaning": "Pending UniqueData write timeout and retry"
+        }
+      ]
+    }
+  },
+  "next_evidence": [
+    "Identify deployed gamed/client binaries or source revision before asserting exact load threshold or deploying code changes.",
+    "Collect a bounded window around world entry and retreat with per-character C2S opcode counts, weighted load additions, per-heartbeat load before/after decay and banish transition; do not log full payloads or chat.",
+    "Collect actual gamed stdout/stderr for the same window to check translated unknown-command messages, together with actual launch command and gsalias.conf if used.",
+    "Correlate repeated waypoint requests and task-client reasons with packet counts; do not remove throttling or alter map data solely on their temporal adjacency."
+  ]
+}
