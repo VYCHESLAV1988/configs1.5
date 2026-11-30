@@ -1,0 +1,23 @@
+{
+  "scope": "world region and precinct client/server pairs",
+  "client_game_version_reported_by_user": "1.5.2",
+  "runtime_verification": "not performed on the user server",
+  "files": {
+    "serv/config-new/world/region.sev": {
+      "bytes": 13744,
+      "sha256": "5aa350d79c177a72caa41161e8c032d8045974878ed05a609b7cdcd439217c0d"
+    },
+    "serv/config-new/world/precinct.sev": {
+      "bytes": 82896,
+      "sha256": "6557e1092ed5562acf8d923e21d946451abc19855c9041a2713c82e5da4de870"
+    },
+    "client/map-new/world/region.clt": {
+      "bytes": 83568,
+      "sha256": "78497b0a81f2130e609a7ee9f2ed56f10fed40af78aa3a1207d913cca253331c"
+    },
+    "client/map-new/world/precinct.clt": {
+      "bytes": 881024,
+      "sha256": "5d8ce602db913614a32e2b246ff72b50ec1529dd7294da21277e70a70d32d532"
+    }
+  }
+}
